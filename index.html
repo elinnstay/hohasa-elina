@@ -177,6 +177,50 @@
     }
     .nav-btn .ico { font-size: 18px; line-height: 1.1; }
     .nav-btn.active { color: var(--lilac-deep); font-weight: 800; }
+
+    /* ── 6개 팀별 개편 ── */
+    .team-nav {
+      display: flex; gap: 6px; overflow-x: auto;
+      padding: 2px 2px 6px; margin: 0 -2px 6px;
+      scrollbar-width: none;
+    }
+    .team-nav::-webkit-scrollbar { display: none; }
+    .team-chip {
+      flex: 0 0 auto;
+      border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      font-size: 11.5px; font-weight: 700; font-family: inherit;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .team-chip.active {
+      background: var(--lilac-deep); border-color: var(--lilac-deep); color: #fff;
+    }
+    .team-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 12px 13px 11px;
+      box-shadow: var(--shadow); margin-bottom: 10px;
+    }
+    .team-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 8px; margin-bottom: 6px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .team-name { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; letter-spacing: -0.3px; }
+    .team-name .ico { font-size: 16px; }
+    .team-count { font-size: 10px; font-weight: 700; color: var(--lilac-deep); background: var(--lilac-soft); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .team-group { margin-top: 6px; }
+    .team-group-label { font-size: 10.5px; font-weight: 800; margin-bottom: 3px; display: flex; align-items: center; gap: 5px; }
+    .g-done { color: var(--mint-text); }
+    .g-doing { color: var(--lilac-deep); }
+    .g-wait { color: var(--amber-text); }
+    .todo { display: flex; gap: 6px; align-items: flex-start; font-size: 12px; color: var(--text); padding: 2.5px 0; line-height: 1.42; }
+    .todo .dot { flex: 0 0 auto; width: 4px; height: 4px; border-radius: 50%; margin-top: 7px; background: #C9C0DA; }
+    .todo.is-done { color: var(--muted); }
+    .todo small { display: block; font-size: 10.5px; color: #958DA6; font-weight: 600; }
+    .tag { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px; margin-left: 4px; vertical-align: 1px; }
+    .tag-rose { background: var(--rose-soft); color: var(--rose-text); }
+    .tag-amber { background: var(--amber-soft); color: var(--amber-text); }
+    .tag-mint { background: var(--mint-soft); color: var(--mint-text); }
   </style>
 </head>
 <body>
@@ -189,7 +233,7 @@
           <p>이혜정 대표님 · ELINN 401·402호</p>
         </div>
       </div>
-      <div class="updated">12.08 08:35 기준</div>
+      <div class="updated">12.08 09:32 기준</div>
     </header>
 
     <section class="hero-card">
@@ -204,11 +248,11 @@
 
     <section class="summary-strip">
       <div class="stat-box">
-        <div class="stat-num">4건</div>
-        <div class="stat-label">오늘·내일 일정</div>
+        <div class="stat-num">6개 팀</div>
+        <div class="stat-label">팀별 분담</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">5건</div>
+        <div class="stat-num">10건</div>
         <div class="stat-label">확인 대기</div>
       </div>
       <div class="stat-box">
@@ -217,80 +261,92 @@
       </div>
     </section>
 
-    <!-- 전체 / 홈 패널 -->
+    <!-- 팀별(전체) 패널 -->
     <div id="panel-all" class="tab-panel active">
-      <div class="section-title">🚨 지금 확인·결정 필요 <span>우선순위 순</span></div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge b-urgent">긴급 · 현장</span>
-          <div class="card-title">401호 투숙객 응대</div>
-          <div class="card-desc">샤워기 수압 저하 현장 확인 필요</div>
-          <div class="card-meta">장기 투숙 · 확인 대기</div>
-        </div>
-        <div class="card">
-          <span class="badge b-wait">확정·답장</span>
-          <div class="card-title">트립닷컴 3건</div>
-          <div class="card-desc">1월 402호 인원·연락수단 답장, 확정 2건, 11월 정산 인출</div>
-          <div class="card-meta">eBooking 처리 대기</div>
-        </div>
-        <div class="card">
-          <span class="badge b-peach">D-2 · 12.10</span>
-          <div class="card-title">지원사업 2건</div>
-          <div class="card-desc">온라인 홍보 지원사업 &amp; 외국인 부가세 환급 지정</div>
-          <div class="card-meta">신청 여부 결정 필요</div>
-        </div>
-        <div class="card">
-          <span class="badge b-wait">답장·후기</span>
-          <div class="card-title">게스트 응대 4건</div>
-          <div class="card-desc">얼리체크인·재예약 답장 2건 &amp; 호스트 후기 2건</div>
-          <div class="card-meta">방향 주시면 바로 초안</div>
-        </div>
-        <div class="card">
-          <span class="badge b-urgent">보안·계정</span>
-          <div class="card-title">보안 알림 2건</div>
-          <div class="card-desc">해외 로그인 &amp; Google 앱 액세스 허용 확인</div>
-          <div class="card-meta">본인·뮤즈 여부 확인</div>
-        </div>
+      <div class="section-title">🏢 6개 팀별 진행 상황 <span>팀을 눌러 좁혀 보기</span></div>
+      <div class="team-nav">
+        <button class="team-chip active" data-team="all">전체</button>
+        <button class="team-chip" data-team="guest">💬 게스트</button>
+        <button class="team-chip" data-team="facility">🔧 시설</button>
+        <button class="team-chip" data-team="subsidy">🏛️ 정산·지원</button>
+        <button class="team-chip" data-team="expand">🏢 확장</button>
+        <button class="team-chip" data-team="security">🔐 보안</button>
+        <button class="team-chip" data-team="finance">📊 회계</button>
       </div>
-
-      <div class="section-title">📅 오늘(12.8) · 내일(12.9) 일정 <span>구글 캘린더</span></div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge b-lilac">12.8 오늘</span>
-          <div class="card-title">아침 루틴 진행</div>
-          <div class="card-desc">08:00 스레드 발송 · 회화 전화 부재중 이월 · 12.8~12 K-DEX(참고)</div>
-          <div class="card-meta">개인 별도 일정 없음</div>
+      <div class="team-card" data-team="guest">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">💬</span><span>게스트 응대·예약팀</span></div>
+          <div class="team-count">완료 3 · 진행 1 · 대기 4</div>
         </div>
-        <div class="card">
-          <span class="badge b-peach">12.9 08:00</span>
-          <div class="card-title">회화 전화 18회차</div>
-          <div class="card-desc">아침 스레드 · 회화 전화 · 사진 7회차 · 매물 19회차 예정</div>
-          <div class="card-meta">08:30 브리핑 자동 갱신</div>
-        </div>
+          <div class="team-group">
+            <div class="team-group-label g-done">✅ 오늘 완료</div>
+            <div class="todo is-done"><span class="dot"></span><span>✓ 트립닷컴 402호 1월 예약 답장 발송 · 숙박일지 기록</span></div><div class="todo is-done"><span class="dot"></span><span>✓ 에어비앤비 · 트립닷컴 자동메시지 보강</span></div><div class="todo is-done"><span class="dot"></span><span>✓ 브로셔 1234 수정본 반영</span></div>
+          </div>          <div class="team-group">
+            <div class="team-group-label g-doing">🔄 진행 중</div>
+            <div class="todo"><span class="dot"></span><span>고급 호텔형 디지털 가이드 · 약도 제작<small>호실 안내·주변 정보 한 장으로</small></span></div>
+          </div>          <div class="team-group">
+            <div class="team-group-label g-wait">⏳ 대기</div>
+            <div class="todo"><span class="dot"></span><span>재예약 · 미응대 문의 답장 2건<small>방향 주시면 바로 초안</small></span></div><div class="todo"><span class="dot"></span><span>호스트 후기 작성 2건</span></div><div class="todo"><span class="dot"></span><span>401호 장박 게스트 샤워기 현장 확인<span class="tag tag-rose">긴급</span><small>수압 저하 · 현장 점검 필요</small></span></div>
+          </div>
       </div>
-
-      <div class="section-title">🤖 엘리나 자동화 현황 <span>정상 가동 중</span></div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge b-auto">10분마다</span>
-          <div class="card-title">메일·예약 알림</div>
-          <div class="card-desc">Gmail·네이버 메일·예약관리 시트 실시간 감지</div>
+      <div class="team-card" data-team="facility">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">🔧</span><span>시설·물품팀</span></div>
+          <div class="team-count">진행 2 · 대기 1</div>
         </div>
-        <div class="card">
-          <span class="badge b-auto">1시간마다</span>
-          <div class="card-title">세탁 · 달력막대</div>
-          <div class="card-desc">세탁일정 23건 일치 · 달력막대 55회차(4층 19건)</div>
+          <div class="team-group">
+            <div class="team-group-label g-doing">🔄 진행 중</div>
+            <div class="todo"><span class="dot"></span><span>탈취 방향제 공동구매 처리<small>수량·배송지 확정 후 주문</small></span></div><div class="todo"><span class="dot"></span><span>401호 상세페이지 사진·문구 기준 정리<small>사진 캡션·본문 기준 유지</small></span></div>
+          </div>          <div class="team-group">
+            <div class="team-group-label g-wait">⏳ 대기</div>
+            <div class="todo"><span class="dot"></span><span>4층 공용화장실 도어 교체<small>을지로 업체 4곳 전화 견적 → 선택 대기</small></span></div>
+          </div>
+      </div>
+      <div class="team-card" data-team="subsidy">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">🏛️</span><span>정산·지원사업팀</span></div>
+          <div class="team-count">대기 2</div>
         </div>
-        <div class="card">
-          <span class="badge b-auto">매일 아침</span>
-          <div class="card-title">스레드 · 사진 · 매물</div>
-          <div class="card-desc">08:00 스레드 발송 · 09:30 사진 · 10:00 사대문 매물</div>
+          <div class="team-group">
+            <div class="team-group-label g-wait">⏳ 대기 · 결정 필요</div>
+            <div class="todo"><span class="dot"></span><span>12/10 마감 지원사업 2건 신청 여부 결정<span class="tag tag-rose">D-2</span><small>중기부 온라인 홍보 · 문체부 외국인 부가세 환급 특례숙박시설 지정신청</small></span></div><div class="todo"><span class="dot"></span><span>트립닷컴 1월 예약 2건 확정 처리 · 11월 정산 인출<small>eBooking 처리 대기</small></span></div>
+          </div>
+      </div>
+      <div class="team-card" data-team="expand">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">🏢</span><span>확장팀(2호점)</span></div>
+          <div class="team-count">진행 1</div>
         </div>
-        <div class="card">
-          <span class="badge b-auto">월·목 / 매일</span>
-          <div class="card-title">정책자금 · 브리핑</div>
-          <div class="card-desc">월·목 09:30 공고 스캔 · 매일 08:30·20:30 브리핑</div>
+          <div class="team-group">
+            <div class="team-group-label g-doing">🔄 진행 중</div>
+            <div class="todo"><span class="dot"></span><span>매일 10:00 사대문권 통층 상가 매물 갱신 검토<small>신규·미노출 매물 체크 후 요약</small></span></div>
+          </div>
+      </div>
+      <div class="team-card" data-team="security">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">🔐</span><span>보안·계정팀</span></div>
+          <div class="team-count">대기 2</div>
         </div>
+          <div class="team-group">
+            <div class="team-group-label g-wait">⏳ 대기 · 확인 필요</div>
+            <div class="todo"><span class="dot"></span><span>부킹닷컴 새 기기 로그인 본인 여부 확인</span></div><div class="todo"><span class="dot"></span><span>구글 My Files 접근 허용 본인·뮤즈 작업 여부 확인</span></div>
+          </div>
+      </div>
+      <div class="team-card" data-team="finance">
+        <div class="team-head">
+          <div class="team-name"><span class="ico">📊</span><span>회계팀</span></div>
+          <div class="team-count">완료 1 · 진행 1 · 대기 1</div>
+        </div>
+          <div class="team-group">
+            <div class="team-group-label g-done">✅ 완료</div>
+            <div class="todo is-done"><span class="dot"></span><span>✓ 토스뱅크 11~12월 거래내역 분석</span></div>
+          </div>          <div class="team-group">
+            <div class="team-group-label g-wait">⏳ 대기</div>
+            <div class="todo"><span class="dot"></span><span>상세 대사 · 카드 사용처 확인<small>거래별 분류 검토</small></span></div>
+          </div>          <div class="team-group">
+            <div class="team-group-label g-doing">🔄 진행 중</div>
+            <div class="todo"><span class="dot"></span><span>카드 40만 원 실적 관리 · 부가세·매출 대사</span></div>
+          </div>
       </div>
     </div>
 
@@ -308,42 +364,81 @@
           <div class="card-title">08:00 호스텔 실전 영어·중국어 회화 전화 18회차</div>
           <div class="card-desc">오전 자동 루틴: 08:00 스레드 · 08:30 브리핑 · 09:30 사진 · 10:00 사대문 매물</div>
         </div>
+      </div>
+
+      <div class="section-title">🤖 팀별 자동 루틴 <span>정상 가동 중</span></div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge b-auto">10분마다 · 💬 게스트팀</span>
+          <div class="card-title">메일·예약 알림</div>
+          <div class="card-desc">Gmail·네이버 메일·예약관리 시트 실시간 감지</div>
+        </div>
+        <div class="card">
+          <span class="badge b-auto">1시간마다 · 🔧 시설팀</span>
+          <div class="card-title">세탁 · 달력막대</div>
+          <div class="card-desc">세탁일정 23건 100% 일치 · 달력막대 55회차</div>
+        </div>
+        <div class="card">
+          <span class="badge b-auto">매일 08:00 · 💬 게스트팀</span>
+          <div class="card-title">스레드 발송</div>
+          <div class="card-desc">호스텔 자료·글·이미지 매일 아침 발송</div>
+        </div>
+        <div class="card">
+          <span class="badge b-auto">매일 09:30 · 💬 게스트팀</span>
+          <div class="card-title">사진 정리</div>
+          <div class="card-desc">401·402호 사진 회차 관리</div>
+        </div>
+        <div class="card">
+          <span class="badge b-auto">매일 10:00 · 🏢 확장팀</span>
+          <div class="card-title">사대문 매물</div>
+          <div class="card-desc">통층 상가 매물 신규·미노출 체크</div>
+        </div>
+        <div class="card">
+          <span class="badge b-auto">월·목 09:30 · 🏛️ 정산팀</span>
+          <div class="card-title">정책자금 공고 스캔</div>
+          <div class="card-desc">소상공인·관광숙박 지원사업 공고 수집</div>
+        </div>
         <div class="card full">
-          <span class="badge b-auto">자동 루틴</span>
-          <div class="card-title">세탁일정·달력막대 1시간 간격 자동 동기화</div>
-          <div class="card-desc">달력막대 55회차(12.8 기준 갱신) · 세탁일정 23건 100% 일치</div>
+          <span class="badge b-auto">매일 08:30 · 20:30 · 전체</span>
+          <div class="card-title">아침·저녁 브리핑 + 이 비서실 갱신</div>
+          <div class="card-desc">6개 팀별 분류 그대로 오늘 할 일·확인 대기를 새로 채웁니다</div>
         </div>
       </div>
     </div>
 
     <!-- 대기 탭 -->
     <div id="panel-pending" class="tab-panel">
-      <div class="section-title">⏳ 확인 대기 항목 <span>5건</span></div>
+      <div class="section-title">⏳ 팀별 확인 대기 <span>10건</span></div>
       <div class="grid-2">
         <div class="card full">
-          <span class="badge b-urgent">긴급 · 현장</span>
-          <div class="card-title">401호 장기 투숙객 샤워기 수압 저하 점검</div>
-          <div class="card-desc">현장 수압 확인 및 이용 안내 필요</div>
+          <span class="badge b-wait">💬 게스트팀</span>
+          <div class="card-title">게스트 응대 4건</div>
+          <div class="card-desc">재예약·미응대 문의 답장 2건 &amp; 호스트 후기 2건 · 401호 장박 게스트 샤워기 현장 확인</div>
         </div>
         <div class="card full">
-          <span class="badge b-wait">트립닷컴 3건</span>
-          <div class="card-title">1월 402호 인원·연락수단 답장, 확정 2건, 11월 정산 인출</div>
+          <span class="badge b-peach">🏛️ 정산·지원팀</span>
+          <div class="card-title">지원사업 2건 · D-2 (12.10 마감)</div>
+          <div class="card-desc">중기부 4차 온라인 홍보 지원사업 &amp; 문체부 외국인 부가세 환급 특례숙박시설 지정신청</div>
+        </div>
+        <div class="card full">
+          <span class="badge b-wait">🏛️ 정산·지원팀</span>
+          <div class="card-title">트립닷컴 1월 예약 2건 확정 · 11월 정산 인출</div>
           <div class="card-desc">eBooking 처리 대기</div>
         </div>
         <div class="card full">
-          <span class="badge b-peach">12.10 마감</span>
-          <div class="card-title">중기부 4차 온라인 홍보 지원사업 &amp; 문체부 외국인 부가세 환급 지정신청</div>
-          <div class="card-desc">신청 여부 결정 시 접수 준비 바로 진행</div>
+          <span class="badge b-wait">🔧 시설팀</span>
+          <div class="card-title">4층 공용화장실 도어 교체</div>
+          <div class="card-desc">을지로 업체 4곳 전화 견적 → 조건 비교 후 선택</div>
         </div>
         <div class="card full">
-          <span class="badge b-wait">게스트 응대 4건</span>
-          <div class="card-title">얼리체크인·재예약 답장 2건 &amp; 호스트 후기 2건</div>
-          <div class="card-desc">방향 주시면 바로 초안 전달</div>
-        </div>
-        <div class="card full">
-          <span class="badge b-urgent">보안 확인</span>
-          <div class="card-title">해외 로그인 &amp; Google 앱 액세스 허용 알림 2건</div>
+          <span class="badge b-urgent">🔐 보안·계정팀</span>
+          <div class="card-title">부킹닷컴 새 기기 로그인 · 구글 My Files 접근 허용</div>
           <div class="card-desc">본인·뮤즈 작업 여부 확인 필요</div>
+        </div>
+        <div class="card full">
+          <span class="badge b-wait">📊 회계팀</span>
+          <div class="card-title">토스뱅크 상세 대사 · 카드 사용처 확인</div>
+          <div class="card-desc">거래별 분류 후 부가세·매출 대사로 연결</div>
         </div>
       </div>
     </div>
@@ -353,31 +448,31 @@
       <div class="section-title">📝 최근 메모 · 관심사</div>
       <div class="grid-2">
         <div class="card full">
-          <span class="badge b-lilac">2호점 · 매물</span>
+          <span class="badge b-lilac">🏢 확장팀 · 매물</span>
           <div class="card-title">사대문 통층 상가 매물 18회차 (상위 13건 유지)</div>
           <div class="card-desc">관훈동 220㎡ 7일째 미노출 · 신규 참고 3건(인사동·관철동) · 다음 액션 카드 대기</div>
         </div>
         <div class="card full">
-          <span class="badge b-mint b-auto">12.15 재점검</span>
+          <span class="badge b-auto">💬 게스트팀 · 12.15 재점검</span>
           <div class="card-title">에어비앤비 401·402호 전환율 개선 추적</div>
           <div class="card-desc">개선 전 0.11% · 12/4 실측 30일 0.10%/7일 0.16% · 12/15 10:00 재비교 예정</div>
         </div>
         <div class="card">
-          <span class="badge b-peach">시설 · 수리</span>
+          <span class="badge b-peach">🔧 시설팀 · 수리</span>
           <div class="card-title">4층 공용화장실 도어</div>
           <div class="card-desc">ABS 도어+문틀 38~55만 · 중구·을지로 4곳 대리 전화 대기</div>
         </div>
         <div class="card">
-          <span class="badge b-wait">금융 · 정산</span>
+          <span class="badge b-wait">📊 회계팀 · 금융</span>
           <div class="card-title">토스뱅크·카드 실적</div>
-          <div class="card-desc">토스 거래내역 엑셀 수신(생년월일 비번) · 카드 40만 원 추적</div>
+          <div class="card-desc">토스 거래내역 분석 완료(생년월일 비번) · 카드 40만 원 추적</div>
         </div>
       </div>
     </div>
   </div>
 
   <nav class="bottom-nav" aria-label="하단 메뉴">
-    <button class="nav-btn active" data-tab="all"><span class="ico">🏠</span><span>전체</span></button>
+    <button class="nav-btn active" data-tab="all"><span class="ico">🏢</span><span>팀별</span></button>
     <button class="nav-btn" data-tab="schedule"><span class="ico">📅</span><span>일정</span></button>
     <button class="nav-btn" data-tab="pending"><span class="ico">⏳</span><span>대기</span></button>
     <button class="nav-btn" data-tab="memo"><span class="ico">📝</span><span>메모</span></button>
@@ -392,6 +487,20 @@
         buttons.forEach(b => b.classList.toggle('active', b === btn));
         panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 팀 칩 필터
+    const chips = document.querySelectorAll('.team-chip');
+    const teamCards = document.querySelectorAll('.team-card');
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const team = chip.dataset.team;
+        chips.forEach(c => c.classList.toggle('active', c === chip));
+        teamCards.forEach(card => {
+          card.style.display = (team === 'all' || card.dataset.team === team) ? '' : 'none';
+        });
+        document.getElementById('panel-all').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
     });
   </script>
